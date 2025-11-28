@@ -1,0 +1,3 @@
+# FuseSoC build artifacts
+build/
+fusesoc.conf
