@@ -592,7 +592,8 @@ targets:
     parameters : [memfile, memsize]
     tools:
       yosys:
-        arch: generic
+        arch: ice40
+        output_format: json
     toplevel : servant_shrike_lite
 
   sim:
