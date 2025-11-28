@@ -212,6 +212,10 @@ filesets:
       - servant/servant_pf_clock_gen.v : {file_type : verilogSource}
       - data/polarfire_splashkit.pdc : {file_type : PDC}
 
+  shrike_lite:
+    files:
+      - servant/servant_shrike_lite.v : {file_type : verilogSource}
+
   sockit:
     files:
       - data/sockit.sdc : {file_type : SDC}
@@ -580,6 +584,16 @@ targets:
         die : MPF300TS
         package : FCG484
     toplevel : servant_pf
+
+  shrike_lite:
+    default_tool: yosys
+    description : Vicharak Shrike-lite (Renesas ForgeFPGA SLG47910 + RP2040)
+    filesets : [mem_files, soc, shrike_lite]
+    parameters : [memfile, memsize]
+    tools:
+      yosys:
+        arch: generic
+    toplevel : servant_shrike_lite
 
   sim:
     default_tool: icarus
